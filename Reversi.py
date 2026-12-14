@@ -1,4 +1,4 @@
-#Othello Game
+#Reversi Game
 
 import pygame
 import sys
@@ -11,13 +11,13 @@ pygame.init()
 
 #############################################################################################################################################
 
-class OthelloDisplay():
+class ReversiDisplay():
     
     def __init__(self, display_width = 800, display_height = 600, fps=30):
         # Initialise the game.
         
         #Display the caption on top of the window.
-        pygame.display.set_caption("Othello Game (an implementation of the popular game also known as Reversi)")
+        pygame.display.set_caption("Reversi Game (an implementation of the popular game also known as Reversi)")
 
         #Set the window width and the window height.
         self.display_width = display_width
@@ -111,7 +111,7 @@ class OthelloDisplay():
         while MainLoop:
 
             self.Clock.tick(self.fps)
-            self.WelcomeMessageDisplay('Welcome to Othello')
+            self.WelcomeMessageDisplay('Welcome to Reversi')
             self.ChoiceDisplay('Please choose the color of your disc', 430,200)
             self.DiscChoiceButtons()
             
@@ -174,7 +174,7 @@ class OthelloDisplay():
         while MainLoop:
 
             self.Clock.tick(self.fps)
-            self.WelcomeMessageDisplay('Othello Game')
+            self.WelcomeMessageDisplay('Reversi Game')
             self.ShowPoints(Score)
             self.DisplayMessage('Please make a move.')
             self.ExitButton()
@@ -325,7 +325,7 @@ class OthelloDisplay():
         while MainLoop:
 
             self.Clock.tick(self.fps)
-            self.WelcomeMessageDisplay('Othello Game')
+            self.WelcomeMessageDisplay('Reversi Game')
             self.ShowPoints(Score)
             self.DisplayMessage('Please make a move.')
             self.ContinuePlayingButton()
@@ -372,7 +372,7 @@ class OthelloDisplay():
         while MainLoop:
 
             self.Clock.tick(self.fps)
-            self.WelcomeMessageDisplay('Othello Game')
+            self.WelcomeMessageDisplay('Reversi Game')
             self.ShowPoints(Score)
             self.DisplayMessage('Illegal move.')
             self.ContinuePlayingButton()
@@ -405,7 +405,7 @@ class OthelloDisplay():
         while MainLoop:
 
             self.Clock.tick(self.fps)
-            self.WelcomeMessageDisplay('Othello Game')
+            self.WelcomeMessageDisplay('Reversi Game')
             self.ShowPoints(Score)
             if Score['W'] > Score['B']:
                 self.DisplayMessage('White Wins')
@@ -441,7 +441,7 @@ class OthelloDisplay():
         while MainLoop:
 
             self.Clock.tick(self.fps)
-            self.WelcomeMessageDisplay('Othello Game')
+            self.WelcomeMessageDisplay('Reversi Game')
             self.ShowPoints(Score)
             self.DisplayMessage("Your Move is:")
             self.ContinuePlayingButton()
@@ -469,7 +469,7 @@ class OthelloDisplay():
           
 #############################################################################################################################################
 
-class OthelloBoardArray():
+class ReversiBoardArray():
    
     def __init__ (self, Disc):
 
@@ -634,7 +634,7 @@ class OthelloBoardArray():
 #############################################################################################################################################
 
 
-OpeningScreen = OthelloDisplay()
+OpeningScreen = ReversiDisplay()
 PlayerDisc = OpeningScreen.WelcomeScreen()
 if PlayerDisc == 'W':
     ComputerDisc = 'B'
@@ -643,8 +643,8 @@ else:
 
 Turn = 'Player'
 
-OthelloGame = OthelloBoardArray(PlayerDisc)
-OthelloBoard = OthelloGame.Board
+ReversiGame = ReversiBoardArray(PlayerDisc)
+ReversiBoard = ReversiGame.Board
 
 
 while True:
@@ -653,18 +653,18 @@ while True:
         break
     
     if Turn == 'Player':
-        GameDisplay = OthelloDisplay()
-        Score = OthelloGame.CalculateScore(OthelloBoard)
-        Move = GameDisplay.GameScreen(OthelloBoard, Score) # update gamescreen(self, score)
+        GameDisplay = ReversiDisplay()
+        Score = ReversiGame.CalculateScore(ReversiBoard)
+        Move = GameDisplay.GameScreen(ReversiBoard, Score) # update gamescreen(self, score)
 
         if Move == 'Exit':
             #print("Exit")
             pygame.quit()
             break
         elif Move == 'Hint':
-            TemporaryBoard = OthelloBoard
-            LegalMoves = OthelloGame.FindAllLegalMoves(PlayerDisc, TemporaryBoard)
-            IntermediateDisplay = OthelloDisplay()
+            TemporaryBoard = ReversiBoard
+            LegalMoves = ReversiGame.FindAllLegalMoves(PlayerDisc, TemporaryBoard)
+            IntermediateDisplay = ReversiDisplay()
             Move = IntermediateDisplay.IntermediateScreen(TemporaryBoard, LegalMoves, Score)
             if Move == 'Continue Playing':
                 #print ("Hello")
@@ -673,10 +673,10 @@ while True:
                 pygame.quit()
                 break
         else:
-            CellsToBeFlipped = OthelloGame.isLegalMove(PlayerDisc, Move, OthelloBoard)
+            CellsToBeFlipped = ReversiGame.isLegalMove(PlayerDisc, Move, ReversiBoard)
             if (CellsToBeFlipped == 'False'):
-                IllegalMoveDisplay = OthelloDisplay()
-                Move = IllegalMoveDisplay.IllegalMoveScreen(OthelloBoard, Score)
+                IllegalMoveDisplay = ReversiDisplay()
+                Move = IllegalMoveDisplay.IllegalMoveScreen(ReversiBoard, Score)
                 if Move == 'Continue Playing':
                     #print ("Hello")
                     continue
@@ -687,21 +687,21 @@ while True:
             else:
                 x = Move[0]
                 y = Move[1]
-                OthelloBoard[x][y] = PlayerDisc
-                OthelloBoard = OthelloGame.UpdateBoard(OthelloBoard, CellsToBeFlipped)
-                Score = OthelloGame.CalculateScore(OthelloBoard)
+                ReversiBoard[x][y] = PlayerDisc
+                ReversiBoard = ReversiGame.UpdateBoard(ReversiBoard, CellsToBeFlipped)
+                Score = ReversiGame.CalculateScore(ReversiBoard)
                 
-                LegalMoves = OthelloGame.FindAllLegalMoves(ComputerDisc, OthelloBoard)
+                LegalMoves = ReversiGame.FindAllLegalMoves(ComputerDisc, ReversiBoard)
 
                 if len(LegalMoves) == 0:
-                    FinalDisplay = OthelloDisplay()
-                    Move = FinalDisplay.FinalScreen(OthelloBoard, Score)
+                    FinalDisplay = ReversiDisplay()
+                    Move = FinalDisplay.FinalScreen(ReversiBoard, Score)
                     if Move == 'Exit':
                         pygame.quit()
                         break
                 else:
-                    ToSeeComputerMove = OthelloDisplay()
-                    Move = ToSeeComputerMove.SeeComputerMoveScreen(OthelloBoard, Score)
+                    ToSeeComputerMove = ReversiDisplay()
+                    Move = ToSeeComputerMove.SeeComputerMoveScreen(ReversiBoard, Score)
                     if Move == 'Continue Playing':
                         #print ("Hello")
                         Turn = 'Computer'
@@ -711,20 +711,20 @@ while True:
                         break
 
     else:
-        ComputerMove = OthelloGame.ChooseComputerMove(PlayerDisc, OthelloBoard)
+        ComputerMove = ReversiGame.ChooseComputerMove(PlayerDisc, ReversiBoard)
         #break
         x = ComputerMove[0]
         y = ComputerMove[1]
-        OthelloBoard[x][y] = ComputerDisc
-        CellsToBeFlipped = OthelloGame.isLegalMove(ComputerDisc, ComputerMove, OthelloBoard)
+        ReversiBoard[x][y] = ComputerDisc
+        CellsToBeFlipped = ReversiGame.isLegalMove(ComputerDisc, ComputerMove, ReversiBoard)
         #print(CellsToBeFlipped)
-        OthelloBoard = OthelloGame.UpdateBoard(OthelloBoard, CellsToBeFlipped)
+        ReversiBoard = ReversiGame.UpdateBoard(ReversiBoard, CellsToBeFlipped)
 
-        LegalMoves = OthelloGame.FindAllLegalMoves(PlayerDisc, OthelloBoard)
+        LegalMoves = ReversiGame.FindAllLegalMoves(PlayerDisc, ReversiBoard)
 
         if len(LegalMoves) == 0:
-            FinalDisplay = OthelloDisplay()
-            Move = FinalDisplay.FinalScreen(OthelloBoard, Score)
+            FinalDisplay = ReversiDisplay()
+            Move = FinalDisplay.FinalScreen(ReversiBoard, Score)
             if Move == 'Exit':
                 pygame.quit()
                 break
